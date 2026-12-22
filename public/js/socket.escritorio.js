@@ -19,15 +19,20 @@ $('h1').text('Escritorio ' + escritorio);
 
 $('button').on('click', function() {
 
-    socket.emit('atenderTicket', { escritorio: escritorio }, function(resp) {
+    socket.emit('atenderTicket', { escritorio: escritorio }, function(response) {
 
-        if (resp === 'No hay tickets') {
-            label.text(resp);
-            alert(resp);
+        if (response && response.err) {
+            label.text(response.mensaje);
             return;
         }
 
-        label.text('Ticket ' + resp.numero);
+        if (response === 'No hay tickets') {
+            label.text(response);
+            alert(response);
+            return;
+        }
+
+        label.text('Ticket ' + response.numero);
 
     });
 
